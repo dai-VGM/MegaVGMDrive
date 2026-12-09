@@ -23,6 +23,31 @@ DMCを含むNES VGM／VGZの再生対応が広がりました。『Gimmick!』�
 
 Menuに戻るにはプレイヤーの **Exit** を選びます。Setupが途中で止まった場合は、Scriptsの **MegaVGMPlayer Full Recovery** を実行してください。詳しくは[Fullの導入・復旧ガイド](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/README.ja.md)を参照してください。
 
+### VGM／VGZの置き場所
+
+SDカードのルートに `MegaVGMDrive` フォルダーがなければ作成します。`.vgm` や `.vgz` は、その直下にも、ゲーム別などのサブフォルダーにも置けます。下のフォルダー名は一例です。コピーした曲は、ブラウザーのプレイヤーで **Browse** を開くと選べます。
+
+```text
+SDカードのルート/
+├── MiSTer.ini
+├── Scripts/
+└── MegaVGMDrive/
+    ├── Mega Drive/
+    │   └── Game A/
+    │       ├── 01 Title.vgm
+    │       └── 02 Stage 1.vgz
+    ├── Arcade/
+    │   └── Game B/
+    │       └── 01 Title.vgz
+    ├── NES/
+    │   └── Game C/
+    │       └── 01 Title.vgm
+    └── SID/
+        └── Example.sid
+```
+
+複数曲が入ったZIPは展開し、個々の `.vgz` ファイルはそのままコピーしてください。対応する `.nsf`、`.nsfe`、`.sid` も `MegaVGMDrive/` の下に置けます。
+
 ### SIDの曲長表示・フェードを使う
 
 [HVSC公式配布](https://www.hvsc.c64.org/downloads)から取得したコレクションの `DOCUMENTS/Songlengths.md5` を、SDの `HVSC/DOCUMENTS/Songlengths.md5` にコピーして **Full Setup** を実行します。Setupが取り込み、正常なFull側のDBがあれば保持します。曲長DBはHVSCから別途入手してください。曲長が不明な曲は `--:--` と表示され、曲長に基づくフェードや自動曲送りは行いません。

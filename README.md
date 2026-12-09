@@ -23,6 +23,31 @@ NES VGM/VGZ support has expanded, including DMC playback. Give the *Gimmick!* so
 
 Use **Exit** in the player to return to the MiSTer Menu. If setup was interrupted, run **MegaVGMPlayer Full Recovery** from Scripts. See the [Full installation and recovery guide (Japanese)](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/README.ja.md) for details.
 
+### Where to put your music
+
+Create `MegaVGMDrive` at the root of the SD card if it isn’t already there. Put your `.vgm` and `.vgz` files inside it, either directly or in subfolders. The folder names below are examples. Open **Browse** in the web player to find and play your tracks.
+
+```text
+SD card root/
+├── MiSTer.ini
+├── Scripts/
+└── MegaVGMDrive/
+    ├── Mega Drive/
+    │   └── Game A/
+    │       ├── 01 Title.vgm
+    │       └── 02 Stage 1.vgz
+    ├── Arcade/
+    │   └── Game B/
+    │       └── 01 Title.vgz
+    ├── NES/
+    │   └── Game C/
+    │       └── 01 Title.vgm
+    └── SID/
+        └── Example.sid
+```
+
+Extract ZIP packs first. Copy individual `.vgz` files as they are. Supported `.nsf`, `.nsfe`, and `.sid` files also go under `MegaVGMDrive/`.
+
 ### Add SID song lengths
 
 Get the collection from the [official HVSC download page](https://www.hvsc.c64.org/downloads). Copy its `DOCUMENTS/Songlengths.md5` to `HVSC/DOCUMENTS/Songlengths.md5` on your SD card, then run **Full Setup**. Setup imports it and keeps a valid database if Full already has one. The database is available separately from HVSC. Tracks with unknown lengths show `--:--` and have no length-based fade or auto-advance.
