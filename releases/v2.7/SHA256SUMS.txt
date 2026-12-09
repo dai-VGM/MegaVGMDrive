@@ -1,0 +1,4 @@
+5fa1921a709132c18f6f68bbf77f1a25bebc5534e5d991a99729969d6b5efb66  MegaVGMPlayer-v2.7.zip
+1fe77a82baa55a808d659e2b77dd57d981dd3e91d79ce5575dcec59503ca9f4f  MegaVGMPlayer-v2.7-Corresponding-Source.zip
+548665ca925e672aca9b829d8d0e135864ec6273c1b71a5eaad5602a230e57ef  README.ja.md
+712cbdd2f4bee031ebcac8dbdae1884264b2ca1f0aa68f4cc75ca82cbc97c130  RELEASE-NOTES.ja.md
