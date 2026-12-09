@@ -1,30 +1,39 @@
-# MegaVGMPlayer
+# MegaVGMPlayer v2.7
 
-Play game music on your MiSTer from a phone, tablet, or computer. MegaVGMPlayer automatically switches between seven FPGA sound engines as you play. Browse your library, save favorites, and build playlists in your browser.
+Play your favorite game music on MiSTer from your phone, tablet, or computer. Browse your library, save favorites, and build playlists in your browser while MegaVGMPlayer switches between seven FPGA sound engines automatically.
 
-[日本語](README.ja.md) · [v2.6 release notes](https://github.com/dai-VGM/MegaVGMDrive/releases/tag/v2.6) · [SHA256 checksums](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.6/SHA256SUMS.txt)
+[日本語](README.ja.md) · [Download v2.7](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/MegaVGMPlayer-v2.7.zip) · [Release notes](https://github.com/dai-VGM/MegaVGMDrive/releases/tag/v2.7) · [Corresponding source](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/MegaVGMPlayer-v2.7-Corresponding-Source.zip) · [SHA-256 checksums](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/SHA256SUMS.txt)
 
-## Install v2.6
+## SID playback in no time!
 
-Tested on standard MiSTer and SS1 Console Mode.
+SID music runs directly on the FPGA. Pick a track and start listening. v2.7 has 1,075 verified track selections, with support for both 6581 and 8580.
 
-1. Download and unzip [MegaVGMPlayer-v2.6-Full-Install.zip](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.6/MegaVGMPlayer-v2.6-Full-Install.zip). Copy the extracted contents to the root of your MiSTer SD card.
-2. On MiSTer, run `Scripts → MegaVGMPlayer_Full_Setup`. Setup takes a little while. When you see `Installing... Please wait.`, wait for `Full ready`.
-3. Open [http://mister.local:8183/megavgm](http://mister.local:8183/megavgm) in your browser. If it doesn’t connect, replace `mister.local` with your MiSTer’s IP address.
+Turn on **Experimental SID Playback** in Settings to try compatible SID tracks that haven’t been verified yet. It’s off by default and accepts PAL/VBI, single-SID PSIDs with an explicit PLAY address. MegaVGMPlayer checks each track before loading it.
 
-**Upgrading from v2.5?** Back up your SD card and return to the regular Menu before running Setup. Close the v2.5 player tab and reopen the same URL after setup.
+## More NES music to enjoy
 
-Use `Full Exit` in the player to return to the MiSTer Menu. If setup was interrupted, run `MegaVGMPlayer_Full_Recovery` from Scripts. To remove v2.6 and restore a previous v2.5 installation, run `MegaVGMPlayer_Full_Uninstall`.
+NES VGM/VGZ support has expanded, including DMC playback. Give the *Gimmick!* soundtrack a spin! The player also handles supported NSF and NSFe files, alongside VGM, VGZ, and SID. Favorites, playlists, shuffle, and repeat are available in the browser player. Some NES VGM/VGZ files are still unsupported, and general NAS compatibility is untested.
 
-## Playback
+## Install or update
 
-- Supports VGM, VGZ, NSF, NSFe, and SID within the supported sound hardware and formats.
-- Favorites, playlists, shuffle, and repeat work from the browser player.
-- Some NES VGM/VGZ files are unsupported.
-- SID files are converted on the MiSTer before first playback. If song length information is missing or the CPU is busy, conversion can exceed the 120-second limit and playback may fail. Later plays reuse a valid cached conversion. SID titles aren’t shown on the HDMI OSD.
-- General NAS compatibility is untested.
+1. Return to the standard MiSTer Menu and back up your SD card and settings.
+2. Download the [v2.7 Full ZIP](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/MegaVGMPlayer-v2.7.zip), check its [SHA-256](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/SHA256SUMS.txt), and extract it on your computer. Copy the contents to the SD card root, where `MiSTer.ini` is located. **Keep your existing folders, including `Scripts` and `MegaVGMStock`, and copy the files into them.** Overwrite only files included in the release that have the same names.
+3. On the standard Menu, run **Scripts → MegaVGMPlayer Full Setup** and wait for `Full ready`. Setup registers a supported official Main and Menu pair on first install.
+4. Open [http://mister.local:8183/megavgm](http://mister.local:8183/megavgm) in your browser. If that doesn’t connect, replace `mister.local` with your MiSTer’s IP address.
 
-### Sound engines
+Use **Exit** in the player to return to the MiSTer Menu. If setup was interrupted, run **MegaVGMPlayer Full Recovery** from Scripts. See the [Full installation and recovery guide (Japanese)](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/README.ja.md) for details.
+
+### Add SID song lengths
+
+Get the collection from the [official HVSC download page](https://www.hvsc.c64.org/downloads). Copy its `DOCUMENTS/Songlengths.md5` to `HVSC/DOCUMENTS/Songlengths.md5` on your SD card, then run **Full Setup**. Setup imports it and keeps a valid database if Full already has one. The database is available separately from HVSC. Tracks with unknown lengths show `--:--` and have no length-based fade or auto-advance.
+
+## If MegaVGMPlayer won’t start after Update All
+
+Return to the standard MiSTer Menu, run **Scripts → Re-register MiSTer**, then run **MegaVGMPlayer Full Start** after registration succeeds. Re-registration supports official Main and Menu pairs in the built-in catalog.
+
+If the clock hasn’t synced and setup reports HOLD, wait for MiSTer’s clock to sync, reload the standard Menu, check that you can navigate it, and try re-registering. If HOLD persists, see the [recovery guide (Japanese)](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/README.ja.md).
+
+## Sound engines
 
 MegaVGMPlayer uses Jotego’s FPGA FM cores, including JT12 for the YM2612 and JT51 for the YM2151, for faithful reproduction of the original chips. Engine B’s YM2610 and YM2610B support is based on Jotego’s JT10/JT12 design.
 
@@ -38,9 +47,9 @@ MegaVGMPlayer uses Jotego’s FPGA FM cores, including JT12 for the YM2612 and J
 | F | PC Engine/TurboGrafx-16 music using the HuC6280 PSG. | MegaVGMPlayer’s HuC6280 PSG, checked against [Mednafen’s PCE PSG](https://github.com/libretro/beetle-pce-libretro/blob/b96c11e095b6a40a412d2da02766ae1c3f4fd539/mednafen/hw_sound/pce_psg/pce_psg.cpp). |
 | G | Konami arcade music using YM2151 and K053260. | Jotego’s [JT51](https://github.com/jotego/jt51) for YM2151. K053260 is a MegaVGMPlayer implementation. |
 
-The [v2.6 corresponding source archive](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.6/MegaVGMPlayer-v2.6-Corresponding-Source.zip) includes the build inputs and source notices.
+The [v2.7 corresponding source archive](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/MegaVGMPlayer-v2.7-Corresponding-Source.zip) includes the build inputs and source notices.
 
-### Gallery
+## Gallery
 
 | Browse | Playlists |
 | --- | --- |
@@ -48,7 +57,7 @@ The [v2.6 corresponding source archive](https://github.com/dai-VGM/MegaVGMDrive/
 
 ## Source and older releases
 
-MegaVGMDrive is the FPGA/core project behind MegaVGMPlayer. The [v2.6 release](https://github.com/dai-VGM/MegaVGMDrive/releases/tag/v2.6) includes the corresponding source, build inputs, and license notices. Earlier versions are in the [release archive](https://github.com/dai-VGM/MegaVGMDrive/releases).
+MegaVGMDrive is the FPGA/core project behind MegaVGMPlayer. The [v2.7 release](https://github.com/dai-VGM/MegaVGMDrive/releases/tag/v2.7) includes the corresponding source, build inputs, and license notices. Earlier versions are in the [release archive](https://github.com/dai-VGM/MegaVGMDrive/releases).
 
 ## Development note
 

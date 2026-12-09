@@ -1,30 +1,39 @@
-# MegaVGMPlayer
+# MegaVGMPlayer v2.7
 
-MiSTerでゲーム音楽を楽しむプレイヤーです。スマホやPCのブラウザーで選曲でき、曲に合わせて7種類のFPGA音源が自動で切り替わります。お気に入りやプレイリストも作れます。
+MiSTerで、好きなゲーム音楽を楽しもう。スマホやPCのブラウザーから選曲やプレイリストの作成ができ、曲に合わせて7種類のFPGA音源が自動で切り替わります。
 
-[English](README.md) · [v2.6 リリースノート](https://github.com/dai-VGM/MegaVGMDrive/releases/tag/v2.6) · [SHA256一覧](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.6/SHA256SUMS.txt)
+[English](README.md) · [v2.7をダウンロード](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/MegaVGMPlayer-v2.7.zip) · [リリースノート](https://github.com/dai-VGM/MegaVGMDrive/releases/tag/v2.7) · [対応ソース](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/MegaVGMPlayer-v2.7-Corresponding-Source.zip) · [SHA-256一覧](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/SHA256SUMS.txt)
 
-## v2.6のインストール
+## SIDがすぐに鳴る！
 
-標準MiSTerとSS1 Console Modeで動作を確認しています。
+SIDをFPGA上で直接実行します。曲を選んだら、すぐにC64の音楽を楽しめます。6581と8580に対応し、検証済みの選曲は1,075件です。
 
-1. [MegaVGMPlayer-v2.6-Full-Install.zip](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.6/MegaVGMPlayer-v2.6-Full-Install.zip) をダウンロードして解凍し、中身をSDカードのルートにコピー。
-2. MiSTerの `Scripts → MegaVGMPlayer_Full_Setup` を実行。Setupには少し時間がかかります。`Installing... Please wait.` が出たら、`Full ready` が表示されるまでお待ちください。
-3. ブラウザーで [http://mister.local:8183/megavgm](http://mister.local:8183/megavgm) を開きます。つながらない場合は `mister.local` をMiSTerのIPアドレスに置き換えてください。
+設定で **Experimental SID Playback** をONにすると、対応条件を満たす未検証のSIDも試聴できます。既定はOFFで、試聴対象はPAL/VBI・単一SID・明示PLAYのPSIDです。再生できる条件を満たすかは、曲を読み込む前に判定します。
 
-**v2.5から更新する場合**は、SDカードをバックアップし、通常Menuに戻ってからSetupを実行してください。v2.5のプレイヤーを開いていた場合は一度閉じ、Setup後に同じURLを開き直してください。
+## ファミコン／NES VGMの対応を大幅に拡充
 
-Menuに戻るにはプレイヤーの `Full Exit` を選びます。Setupが途中で止まった場合はScriptsから `MegaVGMPlayer_Full_Recovery`、v2.6を削除して元のv2.5に戻す場合は `MegaVGMPlayer_Full_Uninstall` を実行します。
+DMCを含むNES VGM／VGZの再生対応が広がりました。『Gimmick!』など、お気に入りのファミコン音楽をぜひ聴いてみてください。VGM・VGZ・SIDに加え、対応するNSF・NSFeも再生できます。ブラウザーからお気に入り、プレイリスト、シャッフル、リピートが使えます。一部のNES VGM／VGZは未対応で、NAS全般の動作は未検証です。
 
-## 再生について
+## インストール・上書き更新
 
-- VGM・VGZ・NSF・NSFe・SIDを再生できます。対応音源やファイル形式には制限があります。
-- ブラウザーからお気に入りやプレイリストを使えます。シャッフルやリピートにも対応しています。
-- 一部のNES VGM/VGZは未対応です。
-- SIDは初回再生時にMiSTer上で事前変換します。曲長情報がない場合やCPU負荷が高い環境では、変換が120秒の制限を超えて再生に失敗することがあります。変換済みキャッシュがあれば再利用します。SIDの曲名はHDMIのOSDに表示されません。
-- NAS全般の動作は未検証です。
+1. 標準MiSTer Menuに戻り、SDカードと設定をバックアップします。
+2. [v2.7 Fullの配布ZIP](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/MegaVGMPlayer-v2.7.zip)をダウンロードし、[SHA-256](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/SHA256SUMS.txt)を照合してからPCで展開します。中身を `MiSTer.ini` があるSDカードのルートへコピーします。**`Scripts` や `MegaVGMStock` などの既存フォルダーを残し、中身だけをコピーします。** 同名の配布ファイルだけを上書きしてください。
+3. 標準Menuの **Scripts → MegaVGMPlayer Full Setup** を実行し、`Full ready` が表示されるまで待ちます。初回は対応する公式MainとMenuをSetupが登録します。
+4. ブラウザーで [http://mister.local:8183/megavgm](http://mister.local:8183/megavgm) を開きます。つながらない場合は `mister.local` をMiSTerのIPアドレスに置き換えてください。
 
-### 音源エンジン
+Menuに戻るにはプレイヤーの **Exit** を選びます。Setupが途中で止まった場合は、Scriptsの **MegaVGMPlayer Full Recovery** を実行してください。詳しくは[Fullの導入・復旧ガイド](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/README.ja.md)を参照してください。
+
+### SIDの曲長表示・フェードを使う
+
+[HVSC公式配布](https://www.hvsc.c64.org/downloads)から取得したコレクションの `DOCUMENTS/Songlengths.md5` を、SDの `HVSC/DOCUMENTS/Songlengths.md5` にコピーして **Full Setup** を実行します。Setupが取り込み、正常なFull側のDBがあれば保持します。曲長DBはHVSCから別途入手してください。曲長が不明な曲は `--:--` と表示され、曲長に基づくフェードや自動曲送りは行いません。
+
+## Update Allのあとに起動しなくなったら
+
+標準MiSTer Menuへ戻り、**Scripts → Re-register MiSTer** を実行します。登録が通ったら **MegaVGMPlayer Full Start** で再開できます。再登録の対象は、組み込みカタログにある公式MainとMenuの組です。
+
+起動直後の時刻のずれでHOLDになる場合は、MiSTerの時計が同期した後に標準Menuを読み込み直し、上下操作を確認してから再登録してください。HOLDが続く場合は[復旧ガイド](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/README.ja.md)を参照してください。
+
+## 音源エンジン
 
 FM音源にはJotego製のFPGAコアを採用しています。YM2612のJT12やYM2151のJT51が、実チップの音を忠実に再現します。Engine BのYM2610／YM2610Bも、Jotego製のJT10／JT12をベースにしています。
 
@@ -38,9 +47,9 @@ FM音源にはJotego製のFPGAコアを採用しています。YM2612のJT12やY
 | F | PCエンジン／TurboGrafx-16向け。HuC6280 PSG。 | HuC6280 PSGはMegaVGMPlayer独自実装。[MednafenのPCE PSG](https://github.com/libretro/beetle-pce-libretro/blob/b96c11e095b6a40a412d2da02766ae1c3f4fd539/mednafen/hw_sound/pce_psg/pce_psg.cpp) を動作検証に使用。 |
 | G | コナミのアーケード向け。YM2151とK053260。 | YM2151はJotego製の [JT51](https://github.com/jotego/jt51)。K053260はMegaVGMPlayer独自実装。 |
 
-[v2.6の対応ソースZIP](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.6/MegaVGMPlayer-v2.6-Corresponding-Source.zip) にビルド入力と出典・ライセンス表示を収録しています。
+[v2.7の対応ソースZIP](https://github.com/dai-VGM/MegaVGMDrive/releases/download/v2.7/MegaVGMPlayer-v2.7-Corresponding-Source.zip) にビルド入力と出典・ライセンス表示を収録しています。
 
-### 画面イメージ
+## 画面イメージ
 
 | Browse | Playlists |
 | --- | --- |
@@ -48,7 +57,7 @@ FM音源にはJotego製のFPGAコアを採用しています。YM2612のJT12やY
 
 ## ソースと旧バージョン
 
-MegaVGMDriveはMegaVGMPlayerのFPGAコア開発プロジェクトです。[v2.6リリース](https://github.com/dai-VGM/MegaVGMDrive/releases/tag/v2.6) に対応ソース、ビルドに必要なファイル、ライセンス表示を掲載しています。旧版は[リリース一覧](https://github.com/dai-VGM/MegaVGMDrive/releases)から入手できます。
+MegaVGMDriveはMegaVGMPlayerのFPGAコア開発プロジェクトです。[v2.7リリース](https://github.com/dai-VGM/MegaVGMDrive/releases/tag/v2.7) に対応ソース、ビルドに必要なファイル、ライセンス表示を掲載しています。旧版は[リリース一覧](https://github.com/dai-VGM/MegaVGMDrive/releases)から入手できます。
 
 ## Development note
 
